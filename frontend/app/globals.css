@@ -1,0 +1,77 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: 247 245 240;
+  --bg-surface: 255 255 255;
+  --bg-surface-2: 241 239 232;
+  --text-primary: 26 27 33;
+  --text-muted: 100 104 120;
+  --border: 224 221 212;
+  --accent: 173 122 45;
+  --accent-soft: 232 200 147;
+  --success: 61 138 96;
+  --danger: 195 71 63;
+}
+
+.dark {
+  --bg-base: 18 20 28;
+  --bg-surface: 26 29 41;
+  --bg-surface-2: 35 39 53;
+  --text-primary: 238 240 245;
+  --text-muted: 146 151 171;
+  --border: 46 51 70;
+  --accent: 201 155 74;
+  --accent-soft: 232 200 147;
+  --success: 76 175 125;
+  --danger: 224 102 95;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html,
+body {
+  background-color: rgb(var(--bg-base));
+  color: rgb(var(--text-primary));
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: "Fraunces", ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.font-mono-data {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+::selection {
+  background-color: rgb(var(--accent) / 0.3);
+}
+
+/* Subtle scrollbar so the dashboard feels considered, not default-browser */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
